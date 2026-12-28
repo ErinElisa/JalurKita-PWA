@@ -26,9 +26,3 @@ python -m http.server 8080
 npx serve .
 ```
 Lalu buka `http://localhost:8080` di browser. (Service worker, kamera, dan GPS membutuhkan `localhost` atau `https://`).
-
-## Deploy ke Vercel Gratis
-1. Unggah folder `jalurkita-pwa` ke repositori GitHub (atau gunakan Vercel CLI: `npx vercel --prod`).
-2. Di Vercel Dashboard → **Add New Project** → pilih repo tersebut.
-3. Framework Preset: **Other** (kosongkan Build Command, Output Directory `.`).
-4. Klik **Deploy**.
