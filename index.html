@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>JalurKita — Info Kondisi &amp; Akses Jalan Kota Malang</title>
+  <meta name="description" content="Prototipe PWA customer JalurKita untuk memantau kondisi fisik dan akses jalan komunitas di Kota Malang." />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JalurKita" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+  <!-- Leaflet lokal (100% siap offline tanpa CDN) -->
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <!-- Panel info samping khusus desktop lebar -->
+    <aside class="desktop-guide" aria-label="Panel informasi prototipe">
+      <div class="guide-brand">
+        <img src="./assets/icons/icon-192.png" alt="Logo JalurKita" width="44" height="44" />
+        <div>
+          <h1>JalurKita</h1>
+          <p>Prototipe PWA Customer · Kota Malang</p>
+        </div>
+      </div>
+
+      <p class="guide-desc">
+        Tampilan di samping berada dalam bingkai ponsel mobile-first (360–430 px). Semua perubahan tersimpan di <code>localStorage</code> tanpa backend.
+      </p>
+
+      <div class="guide-card">
+        <h3>Kontrol Uji Cepat</h3>
+        <div class="guide-actions">
+          <button type="button" class="guide-btn" id="desk-trigger-alert">Picu Banner Notifikasi</button>
+          <button type="button" class="guide-btn" id="desk-toggle-offline">Toggle Mode Offline</button>
+          <button type="button" class="guide-btn" id="desk-toggle-sim">Toggle Mode Simulasi</button>
+          <button type="button" class="guide-btn guide-btn-danger" id="desk-reset-data">Reset Data Demo</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>Catatan Ruang Lingkup</h3>
+        <ul>
+          <li>Peta Leaflet + OpenStreetMap (tanpa API key)</li>
+          <li>Offline shell &amp; antrean laporan tanpa unduh massal tile</li>
+          <li>Kamera, GPS, &amp; Getar aktif dengan Mode Simulasi fallback</li>
+          <li>Tanpa layar Koin &amp; Badge dan tanpa layar Notifikasi</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Bingkai ponsel (penuh di layar mobile, berbingkai di desktop) -->
+    <main class="phone-frame" id="phone-frame">
+      <div class="phone-status-bar" aria-hidden="true">
+        <span class="status-time" id="status-clock">19:00</span>
+        <span class="phone-notch"></span>
+        <span class="status-indicators">
+          <span class="status-dot" id="status-net-dot" title="Status jaringan"></span>
+          <span class="status-net-text" id="status-net-text">4G</span>
+          <span class="status-battery"><span></span></span>
+        </span>
+      </div>
+
+      <!-- In-app real-time notification banner (slide down) -->
+      <div id="banner-container" class="banner-container" aria-live="polite"></div>
+
+      <!-- Pita status offline global -->
+      <div id="offline-ribbon" class="offline-ribbon hidden" role="status">
+        <span class="offline-dot"></span>
+        <span id="offline-ribbon-text">Mode offline — menampilkan data terakhir. Laporan masuk antrean.</span>
+      </div>
+
+      <!-- Viewport utama layar SPA -->
+      <div id="app-root" class="app-root"></div>
+
+      <!-- Bottom navigation bar (tampil di layar utama) -->
+      <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasi utama">
+        <button type="button" class="nav-item" data-nav="home">
+          <span class="nav-icon" data-icon="home"></span>
+          <span class="nav-label">Beranda</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="route">
+          <span class="nav-icon" data-icon="route"></span>
+          <span class="nav-label">Rute</span>
+        </button>
+        <button type="button" class="nav-item nav-item-fab" data-nav="report" aria-label="Buat Laporan">
+          <span class="nav-fab-circle">+</span>
+          <span class="nav-label">Lapor</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="reports">
+          <span class="nav-icon" data-icon="reports"></span>
+          <span class="nav-label">Laporan</span>
+          <span class="nav-badge hidden" id="nav-queue-badge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="profile">
+          <span class="nav-icon" data-icon="profile"></span>
+          <span class="nav-label">Profil</span>
+        </button>
+      </nav>
+
+      <!-- Modal / Bottom Sheet global -->
+      <div id="modal-root" class="modal-root hidden" aria-modal="true" role="dialog"></div>
+
+      <!-- Indikator visual getar untuk desktop / iOS Safari -->
+      <div id="vibrate-toast" class="vibrate-toast hidden" role="status">
+        <span class="vibrate-pulse"></span>
+        <span id="vibrate-toast-text">Getar peringatan aktif</span>
+      </div>
+
+      <!-- Toast singkat -->
+      <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+      <!-- Home indicator iOS -->
+      <div class="home-indicator" aria-hidden="true"></div>
+    </main>
+  </div>
+
+  <!-- Scripts tanpa build step (urutan dependensi teratur) -->
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/hardware.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

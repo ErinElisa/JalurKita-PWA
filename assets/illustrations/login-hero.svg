@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="Ilustrasi penutupan jalan dan pengalihan rute">
+  <defs>
+    <linearGradient id="loginBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="280" fill="url(#loginBg)"/>
+
+  <!-- Main road going up and turning right -->
+  <path d="M 110 280 L 110 38 L 170 38 L 170 280 Z" fill="#F1F5F9" opacity="0.96"/>
+  <!-- Upward arrow head -->
+  <polygon points="140,12 96,52 184,52" fill="#F1F5F9"/>
+
+  <!-- Right detour lane -->
+  <path d="M 140 280 L 140 185 Q 140 116 235 116 L 348 116 L 348 182 L 235 182 Q 202 182 202 214 L 202 280 Z" fill="#E2E8F0"/>
+  <polygon points="390,149 342,96 342,202" fill="#E2E8F0"/>
+
+  <!-- Dashed lane line -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <rect x="272" y="146" width="22" height="7" rx="3.5"/>
+    <rect x="306" y="146" width="22" height="7" rx="3.5"/>
+    <rect x="272" y="218" width="7" height="24" rx="3.5"/>
+    <rect x="272" y="252" width="7" height="22" rx="3.5"/>
+  </g>
+
+  <!-- No entry sign -->
+  <g filter="url(#sh)" transform="translate(310, 56)">
+    <circle cx="0" cy="0" r="30" fill="#EF4444"/>
+    <rect x="-17" y="-5" width="34" height="10" rx="3" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Barrier stripes -->
+  <g filter="url(#sh)">
+    <rect x="14" y="76" width="232" height="18" rx="4" fill="#FFFFFF"/>
+    <g fill="#EF4444">
+      <polygon points="22,76 38,76 28,94 14,94"/>
+      <polygon points="52,76 68,76 58,94 42,94"/>
+      <polygon points="82,76 98,76 88,94 72,94"/>
+      <polygon points="112,76 128,76 118,94 102,94"/>
+      <polygon points="142,76 158,76 148,94 132,94"/>
+      <polygon points="172,76 188,76 178,94 162,94"/>
+      <polygon points="202,76 218,76 208,94 192,94"/>
+      <polygon points="232,76 244,76 238,94 222,94"/>
+    </g>
+  </g>
+
+  <!-- Traffic cones -->
+  <g filter="url(#sh)">
+    <g transform="translate(38, 122)">
+      <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#F97316"/>
+      <circle cx="0" cy="0" r="9" fill="#FED7AA"/>
+      <circle cx="0" cy="0" r="4.5" fill="#EA580C"/>
+    </g>
+    <g transform="translate(94, 122)">
+      <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#F97316"/>
+      <circle cx="0" cy="0" r="9" fill="#FED7AA"/>
+      <circle cx="0" cy="0" r="4.5" fill="#EA580C"/>
+    </g>
+    <g transform="translate(150, 122)">
+      <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#F97316"/>
+      <circle cx="0" cy="0" r="9" fill="#FED7AA"/>
+      <circle cx="0" cy="0" r="4.5" fill="#EA580C"/>
+    </g>
+    <g transform="translate(206, 122)">
+      <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#F97316"/>
+      <circle cx="0" cy="0" r="9" fill="#FED7AA"/>
+      <circle cx="0" cy="0" r="4.5" fill="#EA580C"/>
+    </g>
+  </g>
+
+  <!-- Rider on motorbike -->
+  <g filter="url(#sh)" transform="translate(142, 232)">
+    <rect x="-18" y="-12" width="36" height="5" rx="2.5" fill="#0F172A"/>
+    <rect x="-9" y="-18" width="18" height="42" rx="7" fill="#475569"/>
+    <path d="M -17 -8 Q -20 9 -6 13 L 6 13 Q 20 9 17 -8 L 9 -8 Q 9 3 0 3 Q -9 3 -9 -8 Z" fill="#F97316"/>
+    <circle cx="0" cy="4" r="11" fill="#FFFFFF"/>
+    <rect x="-2.2" y="-5" width="4.4" height="18" rx="2.2" fill="#2563EB"/>
+  </g>
+</svg>
